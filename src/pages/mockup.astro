@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import Experience from '../components/Experience.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base title={`${site.name} | Portfolio concept`} description="An exploratory portfolio concept inspired by bold, high contrast developer portfolios." shareDescription="An exploratory portfolio design concept." path="/mockup/" noindex>
+  <div class="mockup" id="top">
+    <header class="mockup-nav">
+      <a class="mockup-mark" href="#top" aria-label="Sai Manoj, back to top">SM<span>.</span></a>
+      <nav aria-label="Mockup navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+      <a class="mockup-contact" href={site.links.linkedin}>Let’s talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="mockup-hero" aria-labelledby="mockup-title">
+        <p class="mockup-kicker"><span></span> Senior Software Engineer <span class="mockup-location">· Building at scale</span></p>
+        <h1 id="mockup-title">I build systems<br />that <em>move</em> the world.</h1>
+        <div class="mockup-hero-bottom">
+          <p>Backend systems, resilient platforms, and tools that make AI agents useful.</p>
+          <a href="#work" class="mockup-scroll">Explore selected work <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="mockup-marquee" aria-label="100 million webhook events delivered daily">
+          <span>100M</span><span>EVENTS / DAY</span><span class="mockup-star" aria-hidden="true">✳</span><span>BUILT FOR SCALE</span>
+        </div>
+      </section>
+
+      <section class="mockup-work" id="work" aria-labelledby="mockup-work-title">
+        <div class="mockup-section-head"><p class="mockup-kicker">01 / Selected work</p><h2 id="mockup-work-title">Impact in production.</h2></div>
+        <Experience />
+      </section>
+
+      <section class="mockup-about" id="about" aria-labelledby="mockup-about-title">
+        <p class="mockup-kicker">02 / A little about me</p>
+        <h2 id="mockup-about-title">Curious by nature.<br /><em>Reliable</em> by design.</h2>
+        <p>I’m Sai Manoj, a software engineer focused on the backend systems people depend on. I care about thoughtful engineering, clear ownership, and making complex systems easier to understand.</p>
+        <a href={site.links.linkedin}>More about me <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="mockup-contact-section" aria-labelledby="mockup-contact-title">
+        <p class="mockup-kicker">Have a good problem?</p>
+        <h2 id="mockup-contact-title">Let’s make<br />something <em>work.</em></h2>
+        <a href={site.links.linkedin}>Get in touch <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  :global(html) { scroll-behavior: smooth; }
+  .mockup { --mock-red: #d83b30; --mock-ink: #1a1a18; --mock-paper: #f5f3ee; color: var(--mock-ink); background: var(--mock-paper); }
+  .mockup :global(.end) { color: #77736d; border-color: #d9d5ce; }
+  .mockup :global(.end a) { color: var(--mock-ink); }
+  .mockup-nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; padding: 0 clamp(24px, 7vw, 108px); border-bottom:1px solid #dedbd4; }
+  .mockup-mark { font-size:1.35rem; font-weight:800; letter-spacing:-.08em; text-decoration:none; color:inherit; }
+  .mockup-mark span, .mockup-kicker > span:first-child { color:var(--mock-red); }
+  .mockup-nav nav { display:flex; align-items:center; gap:clamp(20px,4vw,56px); font-size:.82rem; }
+  .mockup-nav a { text-decoration:none; color:inherit; }
+  .mockup-nav .mockup-contact { padding:11px 16px; border:1px solid #c9c5bc; border-radius:999px; }
+  .mockup-hero { min-height:660px; padding:clamp(84px,13vw,172px) clamp(24px, 12vw, 180px) 0; overflow:hidden; }
+  .mockup-kicker { margin:0; text-transform:uppercase; font-size:.7rem; letter-spacing:.14em; font-weight:700; }
+  .mockup-kicker > span:first-child { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--mock-red); margin-right:9px; }
+  .mockup-location { color:#88847d; }
+  .mockup-hero h1 { margin:35px 0 28px; font-size:clamp(4rem, 10vw, 9.5rem); line-height:.89; letter-spacing:-.085em; font-weight:800; }
+  .mockup em { color:var(--mock-red); font-style:normal; }
+  .mockup-hero-bottom { display:flex; align-items:end; justify-content:space-between; gap:30px; max-width:900px; }
+  .mockup-hero-bottom p { max-width:370px; color:#66625d; font-size:1.05rem; line-height:1.55; }
+  .mockup-scroll { color:inherit; font-size:.78rem; text-decoration:none; border-bottom:1px solid #aaa59c; padding-bottom:8px; white-space:nowrap; }
+  .mockup-scroll span { color:var(--mock-red); padding-left:12px; }
+  .mockup-marquee { margin:90px calc(-1 * clamp(24px,12vw,180px)) 0; padding:19px clamp(24px,12vw,180px); display:flex; align-items:center; gap:24px; background:var(--mock-red); color:white; font-size:.72rem; font-weight:700; letter-spacing:.14em; }
+  .mockup-marquee span:first-child { font-size:1.7rem; letter-spacing:-.06em; }
+  .mockup-star { font-size:1.3rem; }
+  .mockup-work { padding:110px clamp(24px,12vw,180px) 120px; background:#fff; }
+  .mockup-section-head { margin-bottom:55px; }
+  .mockup-section-head h2, .mockup-about h2, .mockup-contact-section h2 { font-size:clamp(2.5rem,6vw,5rem); letter-spacing:-.07em; line-height:.98; margin:22px 0 0; }
+  .mockup-work :global(.work) { padding:0; }
+  .mockup-work :global(.work > h2), .mockup-work :global(.work > .lead) { display:none; }
+  .mockup-work :global(.role) { border-color:#e7e5e0; padding-block:32px; }
+  .mockup-work :global(.role h3) { font-size:1.45rem; }
+  .mockup-about { padding:120px clamp(24px,18vw,270px); background:#e9e6de; }
+  .mockup-about > p:not(.mockup-kicker) { max-width:570px; margin:35px 0 25px; color:#625f59; font-size:1.05rem; line-height:1.7; }
+  .mockup-about a, .mockup-contact-section > a { color:inherit; font-size:.84rem; font-weight:700; text-decoration:none; border-bottom:1px solid #aaa59c; padding-bottom:8px; }
+  .mockup-contact-section { padding:120px 24px 140px; text-align:center; background:#1b1b19; color:#f5f3ee; }
+  .mockup-contact-section h2 { margin-bottom:38px; }
+  .mockup-contact-section .mockup-kicker { color:#aaa69e; }
+  .mockup-contact-section > a { border-color:#6c6962; }
+  @media (max-width:700px) {
+    .mockup-nav { min-height:64px; padding-inline:22px; }
+    .mockup-nav nav { gap:18px; font-size:.75rem; }
+    .mockup-nav nav a:nth-child(2) { display:none; }
+    .mockup-hero { min-height:auto; padding:110px 24px 0; }
+    .mockup-hero h1 { font-size:clamp(3.4rem,14vw,6rem); }
+    .mockup-hero-bottom { align-items:start; flex-direction:column; gap:6px; }
+    .mockup-marquee { margin:58px -24px 0; padding:16px 24px; gap:15px; font-size:.58rem; }
+    .mockup-marquee span:first-child { font-size:1.4rem; }
+    .mockup-work { padding:80px 24px; }
+    .mockup-about { padding:85px 28px; }
+    .mockup-contact-section { padding:90px 24px 100px; }
+  }
+</style>
