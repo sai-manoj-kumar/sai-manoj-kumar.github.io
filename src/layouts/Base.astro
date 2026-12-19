@@ -8,6 +8,7 @@ const {
   description = site.description,
   shareDescription = site.shareDescription,
   notFound = false,
+  noindex = false,
   path = '/',
 } = Astro.props;
 const home = new URL('/', site.url).href;
@@ -39,7 +40,7 @@ const structuredData = {
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-scheme="light" />
     <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)" data-scheme="dark" />
-    {notFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {notFound ? <meta name="robots" content="noindex" /> : noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
