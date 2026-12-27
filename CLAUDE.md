@@ -4,7 +4,7 @@ This file provides instructions and context for AI coding agents working on this
 
 ## Landing changes
 
-This repo allows direct pushes: commit to `main` and push. No pull request is needed.
+`main` is protected and takes pull requests only: push a branch, open a pull request and squash-merge it. Direct pushes to `main` are rejected.
 
 ## Build & Test
 
