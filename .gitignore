@@ -16,3 +16,6 @@ src/styles/fonts.generated.css
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# CodeGraph index: local and regenerable (codegraph init)
+.codegraph/
